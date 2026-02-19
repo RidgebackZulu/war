@@ -1,0 +1,35 @@
+---
+layout: base.njk
+---
+<article class="article">
+
+  <div class="article-header">
+    <div class="article-meta-top">
+      <span class="article-tag">{{ tags[0] | upper if tags else "INTELLIGENCE" }}</span>
+      <span class="meta-sep">·</span>
+      <time datetime="{{ date | isoDate }}">{{ date | readableDate }}</time>
+      {% if classification %}<span class="meta-sep">·</span><span class="classification">{{ classification }}</span>{% endif %}
+    </div>
+
+    <h1 class="article-title">{{ title }}</h1>
+
+    {% if subtitle %}<p class="article-subtitle">{{ subtitle }}</p>{% endif %}
+
+    <div class="article-meta-bottom">
+      {% if author %}<span class="author">By {{ author }}</span><span class="meta-sep">·</span>{% endif %}
+      <span class="sources-note">{% if sources %}{{ sources | length }} primary sources{% else %}Open source intelligence{% endif %}</span>
+    </div>
+  </div>
+
+  <div class="article-body">
+    {{ content | safe }}
+  </div>
+
+  <div class="article-footer">
+    <a href="{{ '/' | url }}" class="back-link">← All Reports</a>
+    <div class="article-footer-right">
+      <span class="disclaimer">All information from publicly available open sources.</span>
+    </div>
+  </div>
+
+</article>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+title: Reports
+---
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Open Source Intelligence</div>
+    <h1 class="hero-title"><span class="red">WAR</span></h1>
+    <p class="hero-sub">Fused multi-source intelligence reports on global military conflict.<br>Unfiltered. Assessed. Common operating picture.</p>
+  </div>
+</section>
+
+<section class="article-list">
+  <div class="list-header">
+    <span class="list-label">All Reports</span>
+    <span class="list-count">{{ collections.articles | length }} report{% if collections.articles | length != 1 %}s{% endif %}</span>
+  </div>
+
+  {% for article in collections.articles %}
+  <a class="article-card" href="{{ article.url | url }}">
+    <div class="card-left">
+      <div class="card-tag">{{ article.data.tags[0] | upper if article.data.tags else "INTEL" }}</div>
+      <h2 class="card-title">{{ article.data.title }}</h2>
+      {% if article.data.subtitle %}<p class="card-sub">{{ article.data.subtitle }}</p>{% endif %}
+    </div>
+    <div class="card-right">
+      <time class="card-date" datetime="{{ article.date | isoDate }}">{{ article.date | readableDate }}</time>
+      {% if article.data.classification %}
+      <span class="card-class">{{ article.data.classification }}</span>
+      {% endif %}
+    </div>
+  </a>
+  {% else %}
+  <div class="empty-state">No reports yet.</div>
+  {% endfor %}
+</section>

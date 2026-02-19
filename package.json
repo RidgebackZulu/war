@@ -1,0 +1,12 @@
+{
+  "name": "war",
+  "version": "1.0.0",
+  "description": "Open-source intelligence reports on global conflict",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "dependencies": {
+    "@11ty/eleventy": "^2.0.1"
+  }
+}

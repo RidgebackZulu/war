@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% if title %}{{ title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.tagline }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | url }}">
+<link rel="icon" href="{{ '/favicon.svg' | url }}" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{{ '/' | url }}" class="site-logo">
+        <span class="logo-dot">●</span> WAR
+      </a>
+      <div class="site-tagline">{{ site.tagline }}</div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>{{ site.author }}</span>
+      <span class="sep">·</span>
+      <span>All sources open-source and publicly available</span>
+      <span class="sep">·</span>
+      <span>UNCLASSIFIED</span>
+    </div>
+  </footer>
+</body>
+</html>
